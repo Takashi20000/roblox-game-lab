@@ -1,5 +1,16 @@
 --!strict
 -- Configuração central do Obby: todos os números ficam aqui para ajuste rápido.
+type Upgrade = {
+	Custo: number,
+	WalkSpeed: number?,
+	JumpPower: number?,
+}
+
+local loja: { [string]: Upgrade } = {
+	VelocidadeExtra = { Custo = 50, WalkSpeed = 24 },
+	SuperPulo = { Custo = 80, JumpPower = 65 },
+}
+
 local Config = {
 	TotalFases = 8,
 
@@ -38,6 +49,19 @@ local Config = {
 		Comprimento = 18,
 		Velocidade = 1.2, -- radianos por segundo
 	},
+
+	-- Economia: valor por moeda, tempo de respawn e posições relativas.
+	Moedas = {
+		Valor = 10,
+		TempoRespawn = 5,
+		Offsets = {
+			Vector3.new(-3, 2, 0),
+			Vector3.new(3, 2, 0),
+		},
+	},
+
+	-- Catálogo da loja, validado sempre no servidor.
+	Loja = loja,
 }
 
 return Config

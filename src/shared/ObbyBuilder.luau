@@ -57,6 +57,29 @@ function Builder.build(): Folder
 	barra.Material = Enum.Material.Neon
 	barra.Parent = root
 
+	-- Moedas douradas: duas por plataforma, com posição base salva para girar.
+	local moedas = Instance.new("Folder")
+	moedas.Name = "Moedas"
+	moedas.Parent = root
+
+	for i, pos in ipairs(Config.Plataformas) do
+		for j, offset in ipairs(Config.Moedas.Offsets) do
+			local base = pos + offset
+			local moeda = Instance.new("Part")
+			moeda.Name = "Moeda_" .. i .. "_" .. j
+			moeda.Shape = Enum.PartType.Cylinder
+			moeda.Size = Vector3.new(2, 0.35, 2)
+			moeda.Color = Color3.fromRGB(255, 200, 40)
+			moeda.Material = Enum.Material.Neon
+			moeda.Anchored = true
+			moeda.CanCollide = true
+			moeda.CFrame = CFrame.new(base) * CFrame.Angles(math.pi / 2, 0, 0)
+			moeda:SetAttribute("Base", base)
+			moeda:SetAttribute("Disponivel", true)
+			moeda.Parent = moedas
+		end
+	end
+
 	return root
 end
 
